@@ -23,13 +23,13 @@ openssl x509 -req -in root.csr -text -days 3650 \
   -extfile /etc/ssl/openssl.cnf -extensions v3_ca \
   -signkey root.key -out root.crt
 ```
--- 这里的`-extensions v3_ca`中的`v3_ca` 是在 `/etc/ssl/openssl.cnf`文件中的一个配置。配置要求：
-```
-[ v3_ca ]
-basicConstraints = critical,CA:TRUE
-subjectKeyIdentifier = hash
-authorityKeyIdentifier = keyid:always,issuer:always
-```
+> 这里的`-extensions v3_ca`中的`v3_ca` 是在 `/etc/ssl/openssl.cnf`文件中的一个配置。配置要求：
+> ```
+> [ v3_ca ]
+> basicConstraints = critical,CA:TRUE
+> subjectKeyIdentifier = hash
+> authorityKeyIdentifier = keyid:always,issuer:always
+> ```
 
 - 创建服务器密钥并签名
 ```
