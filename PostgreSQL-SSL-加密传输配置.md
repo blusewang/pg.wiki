@@ -10,7 +10,7 @@ openssl req -new -x509 -days 365 -nodes -text -out server.crt \
 chmod og-rwx server.key
 ```
 
-### 生产环境证书
+## 生产环境证书
 - 创建根密钥
 ```
 openssl req -new -nodes -text -out root.csr \
