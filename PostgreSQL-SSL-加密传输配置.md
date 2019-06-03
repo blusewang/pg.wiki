@@ -45,7 +45,7 @@ openssl x509 -req -in server.csr -text -days 365 \
 - 创建客户端密钥并签名
 ```
 openssl req -new -nodes -text -out client.csr \
-  -keyout client.key -subj "/CN=dbhost.yourdomain.com"
+  -keyout client.key -subj "/CN=postgres"
 chmod og-rwx client.key
 
 openssl x509 -req -in client.csr -text -days 365 \
