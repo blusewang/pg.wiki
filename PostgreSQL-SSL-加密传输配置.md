@@ -52,3 +52,8 @@ openssl x509 -req -in client.csr -text -days 365 \
   -CA root.crt -CAkey root.key -CAcreateserial \
   -out client.crt
 ```
+
+- 使用 `JDBC` 连接时，key需要转换为der
+```
+openssl pkcs8 -topk8 -inform PEM -in client.key -outform DER -nocrypt -out client.key.der
+```
